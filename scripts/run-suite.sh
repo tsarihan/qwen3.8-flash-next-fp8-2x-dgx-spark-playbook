@@ -13,7 +13,7 @@ TOTAL=$(wc -l < "$DS")
 # Per-run endpoint. mini-swe-agent/litellm read these from the environment, so each run
 # targets its own server without touching the global ~/.config/mini-swe-agent/.env.
 export OPENAI_API_BASE="$APIBASE"
-export OPENAI_API_KEY="${OPENAI_API_KEY:-sk-1234}"
+export OPENAI_API_KEY="${OPENAI_API_KEY:?set OPENAI_API_KEY to your local gateway key}"
 export MSWEA_COST_TRACKING=ignore_errors
 
 mkdir -p "$OUT"
